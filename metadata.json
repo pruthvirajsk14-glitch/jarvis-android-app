@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis AI",
+  "description": "Multilingual AI voice assistant for Android supporting English, Hindi, and Marathi with persistent personal memory, custom ElevenLabs voice integration, device automation, and real-time intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

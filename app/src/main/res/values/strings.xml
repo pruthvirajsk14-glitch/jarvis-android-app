@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Jarvis AI</string>
+    <string name="jarvis_subtitle">Multilingual Voice Intelligence</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="mic_listen_desc">Activate Jarvis voice listening</string>
+    <string name="mic_stop_desc">Stop listening or speaking</string>
+    <string name="mic_mute_desc">Toggle microphone mute</string>
+    <string name="send_command_desc">Send command to Jarvis</string>
+    <string name="nav_dashboard">Console</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_system">System</string>
+    <string name="nav_settings">Settings</string>
+    <string name="error_mic_permission">Microphone permission is required for voice commands and wake-word mode.</string>
+</resources>

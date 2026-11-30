@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and assistant configuration synced across devices",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["auto", "en", "hi", "mr"],
+          "description": "Preferred conversation language mode"
+        },
+        "voiceId": {
+          "type": "string",
+          "description": "Configured ElevenLabs or TTS voice identifier"
+        },
+        "memoryEnabled": {
+          "type": "boolean",
+          "description": "Whether Jarvis personal memory saving is enabled"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "preferredLanguage", "voiceId", "memoryEnabled", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Single message turn in the user's Jarvis conversation history",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "jarvis"],
+          "description": "Message speaker role"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "mr", "mixed"],
+          "description": "Detected or selected language code"
+        },
+        "sourceTag": {
+          "type": "string",
+          "enum": ["conversation", "realtime_tool", "device_action"],
+          "description": "Distinguishes model knowledge from real-time retrieved info or device actions"
+        },
+        "toolSummary": {
+          "type": "string",
+          "description": "Optional summary of live tool or action executed"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of message creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "role", "text", "language", "sourceTag", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved personal memory, preference, project context, or note",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short descriptive title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Stored memory details"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "project", "note", "fact"],
+          "description": "Memory classification"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "mr"],
+          "description": "Primary language of the stored memory"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether memory is pinned into priority AI context"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "title", "content", "category", "language", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Jarvis profile and assistant configuration"
+    },
+    "/users/{userId}/conversations/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "Per-user persistent multilingual conversation history"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Per-user persistent personal memory, preferences, project context, and notes"
+    }
+  }
+}
